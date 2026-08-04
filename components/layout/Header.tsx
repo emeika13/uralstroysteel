@@ -43,7 +43,9 @@ export default function Header() {
         ease: [0.22, 1, 0.36, 1],
       }}
       className={`fixed left-0 top-0 z-50 w-full transition-all duration-500 ${
-        isScrolled ? "px-4 pt-3" : "px-5 pt-5"
+        isScrolled
+          ? "px-3 pt-2 sm:px-4 sm:pt-3"
+          : "px-3 pt-3 sm:px-5 sm:pt-5"
       }`}
     >
       <div
@@ -54,8 +56,10 @@ export default function Header() {
         }`}
       >
         <div
-          className={`flex items-center justify-between px-6 transition-all duration-500 lg:px-10 ${
-            isScrolled ? "h-[72px]" : "h-[86px]"
+          className={`flex items-center justify-between px-4 transition-all duration-500 sm:px-6 lg:px-10 ${
+            isScrolled
+              ? "h-[64px] sm:h-[72px]"
+              : "h-[72px] sm:h-[86px]"
           }`}
         >
           <Link
@@ -69,7 +73,9 @@ export default function Header() {
               width={240}
               height={120}
               className={`w-auto object-contain transition-all duration-500 ${
-                isScrolled ? "h-[62px]" : "h-[80px]"
+                isScrolled
+                  ? "h-[45px] sm:h-[62px]"
+                  : "h-[52px] sm:h-[80px]"
               }`}
               priority
             />
@@ -128,7 +134,7 @@ export default function Header() {
               }
               aria-expanded={isMenuOpen}
               onClick={() => setIsMenuOpen((current) => !current)}
-              className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.04] text-white transition-colors hover:bg-white/[0.08] lg:hidden"
+              className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-white/15 bg-white/[0.04] text-white transition-colors hover:bg-white/[0.08] lg:hidden"
             >
               <span className="relative block h-5 w-6">
                 <span

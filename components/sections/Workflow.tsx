@@ -29,45 +29,33 @@ const steps = [
 
 export default function Workflow() {
   return (
-    <section className="bg-[#0b1320] py-32 text-white">
+    <section className="overflow-hidden bg-[#0b1320] py-20 text-white sm:py-24 lg:py-32">
       <Reveal>
-        <div className="mx-auto max-w-7xl px-8">
-          <p className="mb-6 text-sm uppercase tracking-[0.4em] text-orange-500">
+        <div className="mx-auto max-w-7xl px-5 sm:px-7 lg:px-8">
+          <p className="mb-5 text-xs uppercase tracking-[0.3em] text-orange-500 sm:mb-6 sm:text-sm sm:tracking-[0.4em]">
             Этапы работы
           </p>
 
-          <h2 className="mb-20 max-w-3xl text-6xl font-semibold leading-tight">
+          <h2 className="mb-12 max-w-3xl text-[clamp(38px,10vw,54px)] font-semibold leading-[1.04] tracking-[-0.035em] sm:mb-16 sm:text-5xl lg:mb-20 lg:text-6xl">
             Как мы реализуем
-            <br />
-            промышленные проекты
+            <span className="mt-2 block">
+              промышленные проекты
+            </span>
           </h2>
 
-          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4 xl:gap-8">
             {steps.map((step, index) => (
-              <Reveal key={step.number} delay={index * 0.15}>
-                <div
-                  className="
-                    group
-                    h-full
-                    rounded-3xl
-                    bg-[#141d2b]
-                    p-8
-                    transition-all
-                    duration-500
-                    hover:-translate-y-3
-                    hover:bg-[#1a2638]
-                    hover:shadow-[0_25px_60px_rgba(0,0,0,0.35)]
-                  "
-                >
-                  <div className="mb-8 text-5xl font-bold text-orange-500 transition-transform duration-500 group-hover:scale-110">
+              <Reveal key={step.number} delay={index * 0.12}>
+                <div className="group h-full rounded-[24px] border border-white/[0.06] bg-[#141d2b] p-6 transition-all duration-300 hover:-translate-y-2 hover:border-orange-500/30 hover:bg-[#1a2638] hover:shadow-[0_25px_60px_rgba(0,0,0,0.35)] sm:p-8 lg:rounded-3xl">
+                  <div className="mb-7 text-4xl font-bold text-orange-500 transition-transform duration-300 group-hover:translate-x-1 sm:mb-8 sm:text-5xl">
                     {step.number}
                   </div>
 
-                  <h3 className="mb-4 text-2xl font-semibold transition-colors duration-300 group-hover:text-orange-500">
+                  <h3 className="mb-4 break-words text-2xl font-semibold leading-tight text-white transition-colors duration-300 group-hover:text-orange-500">
                     {step.title}
                   </h3>
 
-                  <p className="leading-8 text-gray-400 transition-colors duration-300 group-hover:text-gray-300">
+                  <p className="text-base leading-7 text-gray-400 transition-colors duration-300 group-hover:text-gray-300 sm:leading-8">
                     {step.description}
                   </p>
                 </div>

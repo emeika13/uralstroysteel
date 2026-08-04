@@ -1,91 +1,86 @@
 import AnimatedCounter from "@/components/shared/AnimatedCounter";
 import Reveal from "@/components/shared/Reveal";
+
+const statistics = [
+  {
+    type: "counter",
+    value: 17,
+    suffix: "",
+    title: "лет опыта",
+    description: "Работаем с 2009 года.",
+  },
+  {
+    type: "counter",
+    value: 100,
+    suffix: "+",
+    title: "объектов",
+    description: "Выполнено на промышленных предприятиях.",
+  },
+  {
+    type: "counter",
+    value: 320,
+    suffix: "",
+    title: "сотрудников",
+    description: "Инженеры, монтажники и производственный персонал.",
+  },
+  {
+    type: "text",
+    title: "Генеральный подрядчик",
+    subtitle: "ПАО «ММК»",
+    description:
+      "Выполнение полного комплекса строительно-монтажных работ.",
+  },
+];
+
 export default function Statistics() {
   return (
-    <section className="bg-white py-32">
+    <section className="overflow-hidden bg-white py-20 sm:py-24 lg:py-32">
       <Reveal>
-      <div className="max-w-7xl mx-auto px-8">
+        <div className="mx-auto max-w-7xl px-5 sm:px-7 lg:px-8">
+          <p className="mb-5 text-xs uppercase tracking-[0.3em] text-orange-500 sm:mb-6 sm:text-sm sm:tracking-[0.4em]">
+            Компания в цифрах
+          </p>
 
-        <p className="text-orange-500 uppercase tracking-[0.4em] text-sm mb-6">
-          Компания в цифрах
-        </p>
+          <h2 className="mb-12 max-w-5xl text-[clamp(38px,10vw,54px)] font-semibold leading-[1.04] tracking-[-0.035em] text-[#101828] sm:mb-16 sm:text-5xl lg:mb-20 lg:text-6xl">
+            Нам доверяют крупнейшие
+            <span className="mt-2 block">
+              промышленные предприятия
+            </span>
+          </h2>
 
-        <h2 className="text-6xl font-semibold text-[#101828] mb-20">
-          Нам доверяют крупнейшие
-          <br />
-          промышленные предприятия
-        </h2>
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-8">
+            {statistics.map((item, index) => (
+              <Reveal
+                key={`${item.title}-${index}`}
+                delay={index * 0.1}
+              >
+                <div className="h-full rounded-[24px] border border-slate-200 bg-white p-6 shadow-[0_14px_40px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-2 hover:border-orange-500/30 hover:shadow-[0_24px_55px_rgba(15,23,42,0.1)] sm:p-7 lg:rounded-3xl lg:p-8">
+                  {item.type === "counter" ? (
+                    <div className="text-[clamp(56px,14vw,76px)] font-bold leading-none tracking-[-0.05em] text-orange-500 lg:text-7xl">
+                      <AnimatedCounter
+                        value={item.value ?? 0}
+                        suffix={item.suffix}
+                      />
+                    </div>
+                  ) : (
+                    <h3 className="max-w-full break-words text-[clamp(32px,8vw,42px)] font-bold leading-[1.08] tracking-[-0.035em] text-orange-500">
+                      Генеральный
+                      <span className="block">подрядчик</span>
+                    </h3>
+                  )}
 
-        <div className="grid md:grid-cols-4 gap-10">
+                  <p className="mt-5 text-xl font-semibold leading-snug text-slate-950">
+                    {item.type === "counter" ? item.title : item.subtitle}
+                  </p>
 
-          <div>
-            <h3 className="text-7xl font-bold text-orange-500">
-              <AnimatedCounter value={17} />
-            </h3>
-
-            <p className="text-xl font-semibold mt-3">
-              лет опыта
-            </p>
-
-            <p className="text-gray-500 mt-4 leading-8">
-              Работаем с 2009 года.
-            </p>
-
+                  <p className="mt-4 text-base leading-7 text-slate-500 sm:leading-8">
+                    {item.description}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
           </div>
-
-          <div>
-
-            <h3 className="text-7xl font-bold text-orange-500">
-              <AnimatedCounter value={100} suffix="+" />
-            </h3>
-
-            <p className="text-xl font-semibold mt-3">
-              объектов
-            </p>
-
-            <p className="text-gray-500 mt-4 leading-8">
-              Выполнено на промышленных предприятиях.
-            </p>
-
-          </div>
-
-          <div>
-
-            <h3 className="text-7xl font-bold text-orange-500">
-              <AnimatedCounter value={320} />
-            </h3>
-
-            <p className="text-xl font-semibold mt-3">
-              сотрудников
-            </p>
-
-            <p className="text-gray-500 mt-4 leading-8">
-              Инженеры, монтажники и производственный персонал.
-            </p>
-
-          </div>
-
-          <div>
-
-            <h3 className="text-4xl font-bold text-orange-500 leading-tight">
-              Генеральный
-              <br />
-              подрядчик
-            </h3>
-
-            <p className="text-xl font-semibold mt-3">
-              ПАО «ММК»
-            </p>
-
-            <p className="text-gray-500 mt-4 leading-8">
-              Выполнение полного комплекса строительно-монтажных работ.
-            </p>
-
-          </div>
-
         </div>
-
-      </div>
       </Reveal>
     </section>
   );
